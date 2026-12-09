@@ -1,0 +1,127 @@
+:root {
+  --blue: #1d63ed;
+  --blue-dark: #0b214a;
+  --bg: #f4f7fb;
+  --text: #1f2933;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background: var(--blue-dark);
+  color: #fff;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+nav a {
+  color: #cfe0ff;
+  text-decoration: none;
+  margin-left: 1.25rem;
+}
+
+nav a.active,
+nav a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.hero {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.hero h1 {
+  color: var(--blue);
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  margin-bottom: 0.5rem;
+}
+
+.hint {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.card,
+.info,
+.flow {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: var(--blue);
+  font-size: 1.2rem;
+}
+
+.flow {
+  overflow-x: auto;
+}
+
+.flow pre {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+code {
+  background: #e8eefc;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+
+.button {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--blue-dark);
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #6b7785;
+  font-size: 0.9rem;
+}

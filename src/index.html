@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meine Webseite im Container</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🐳 Docker-Demo</div>
+    <nav>
+      <a href="index.html" class="active">Start</a>
+      <a href="ueber.html">Wie funktioniert's?</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Hallo aus dem Container!</h1>
+      <p>
+        Diese statische HTML-Seite wird von einem <strong>nginx</strong>-Webserver
+        ausgeliefert, der in einem <strong>Docker-Container</strong> läuft.
+      </p>
+      <p class="hint">
+        Wenn du diese Seite siehst, hat alles funktioniert. 🎉
+      </p>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <h2>1. Image</h2>
+        <p>
+          Das Image <code>nginx</code> stammt von Docker Hub. Es enthält ein
+          minimales Linux und den fertig konfigurierten Webserver.
+        </p>
+      </article>
+      <article class="card">
+        <h2>2. Container</h2>
+        <p>
+          Ein Container ist eine laufende Instanz eines Images &ndash;
+          isoliert vom Rest deines Computers.
+        </p>
+      </article>
+      <article class="card">
+        <h2>3. Port-Mapping</h2>
+        <p>
+          nginx hört im Container auf Port <code>80</code>. Mit
+          <code>-p 8080:80</code> wird dieser auf deinem PC unter
+          <code>localhost:8080</code> erreichbar.
+        </p>
+      </article>
+    </section>
+
+    <section class="info">
+      <h2>Live-Infos</h2>
+      <p>Aufgerufen über: <code id="origin">&ndash;</code></p>
+      <p>Seite geladen um: <code id="time">&ndash;</code></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>ZLI Modul 210 &middot; Beispielprojekt &laquo;nginx-http-sample&raquo;</p>
+  </footer>
+
+  <script>
+    document.getElementById("origin").textContent = window.location.origin;
+    document.getElementById("time").textContent = new Date().toLocaleTimeString("de-CH");
+  </script>
+</body>
+</html>

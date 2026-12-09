@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wie funktioniert's? &ndash; Docker-Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🐳 Docker-Demo</div>
+    <nav>
+      <a href="index.html">Start</a>
+      <a href="ueber.html" class="active">Wie funktioniert's?</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Wie kommt diese Seite in deinen Browser?</h1>
+    </section>
+
+    <section class="flow">
+<pre>
+ Browser                Dein PC (Host)                 Container
+┌─────────┐  HTTP    ┌──────────────────┐   Port    ┌─────────────────────────┐
+│ :8080   │ ───────▶ │  Docker Engine   │ ────────▶ │ nginx  (Port 80)        │
+└─────────┘          │  -p 8080:80      │           │ /usr/share/nginx/html/  │
+                     └──────────────────┘           │   ├── index.html        │
+                                                    │   ├── ueber.html        │
+                                                    │   └── style.css         │
+                                                    └─────────────────────────┘
+</pre>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <h2>Schritt 1</h2>
+        <p>Der Browser schickt eine Anfrage an <code>http://localhost:8080</code>.</p>
+      </article>
+      <article class="card">
+        <h2>Schritt 2</h2>
+        <p>Docker leitet Port <code>8080</code> des Hosts an Port <code>80</code> im Container weiter.</p>
+      </article>
+      <article class="card">
+        <h2>Schritt 3</h2>
+        <p>nginx sucht die Datei im Ordner <code>/usr/share/nginx/html</code> und schickt sie zurück.</p>
+      </article>
+    </section>
+
+    <p><a class="button" href="index.html">&larr; Zurück zur Startseite</a></p>
+  </main>
+
+  <footer>
+    <p>ZLI Modul 210 &middot; Beispielprojekt &laquo;nginx-http-sample&raquo;</p>
+  </footer>
+</body>
+</html>
